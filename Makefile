@@ -1,10 +1,11 @@
 PY = python
-ASM = src/main.py
+UVM = src/main.py
 
-.PHONY: spec-test assemble
+.PHONY: spec-test copy-test
 
 spec-test:
-	$(PY) $(ASM) programs/spec_tests.csv spec_tests.bin --test
+	$(PY) $(UVM) assemble programs/spec_tests.csv spec_tests.bin --test
 
-assemble:
-	$(PY) $(ASM) programs/spec_tests.csv spec_tests.bin
+copy-test:
+	$(PY) $(UVM) assemble programs/copy_array.csv copy.bin
+	$(PY) $(UVM) run copy.bin dump.xml 2000 2016
