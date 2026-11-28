@@ -1,10 +1,15 @@
-"""Модель УВМ: объединённая память, стек и цикл исполнения."""
+"""Модель УВМ: объединённая память, стек и цикл исполнения.
+
+Ячейки данных — 32-битные слова (WORD_SIZE байт), объединённая
+память команд и данных — MEMORY_SIZE байт.
+"""
 
 from decoder import COMMAND_SIZE, decode_instruction
 from opcodes import LOAD_CONST, LOAD_MEM, STORE_MEM
 
-WORD_SIZE = 4       # размер ячейки данных в байтах
-MEMORY_SIZE = 4096  # размер объединённой памяти в байтах
+WORD_SIZE = 4
+MEMORY_SIZE = 4096
+
 
 class Machine:
     """Учебная вирутальная машина с памятью команд и данных."""

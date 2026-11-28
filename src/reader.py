@@ -5,6 +5,9 @@ import csv
 from instruction import Instruction
 from opcodes import OPCODES
 
+FIELDS_PER_COMMAND = 2
+
+
 def parse_source(source_path):
     """Читает CSV-файл с программой и возвращает список команд."""
     instructions = []
@@ -18,7 +21,7 @@ def parse_source(source_path):
 
 def make_instruction(cells):
     """Создает команду из одной строки CSV: мнемоника, операнд."""
-    if len(cells) != 2:
+    if len(cells) != FIELDS_PER_COMMAND:
         raise ValueError(f'Ожидается "мнемоника, операнд": {cells}')
     mnemonic = cells[0]
     if mnemonic not in OPCODES:

@@ -1,6 +1,6 @@
 """Сохранение дампа памяти УВМ в формате XML."""
 
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as xml_tree
 from machine import WORD_SIZE
 
 
@@ -9,16 +9,18 @@ def read_cell(memory, address):
     end = address + WORD_SIZE
     return int.from_bytes(memory[address:end], 'little')
 
+
 def build_dump(memory, start, end):
     """Создаёт XML-дерево с ячейками памяти из диапазона [start, end)."""
-    root = ET.Element('memory')
+    root = xml_tree.Element('memory')
     for address in range(start, end, WORD_SIZE):
-        cell = ET.SubElement(root, 'cell', address=str(address))
+        cell = xml_tree.SubElement(root, 'cell', address=str(address))
         cell.text = str(read_cell(memory, address))
     return root
 
+
 def save_dump(memory, start, end, path):
     """Сохраняет дамп диапазона памяти в XML-файл."""
-    tree = ET.ElementTree(build_dump(memory, start, end))
-    ET.indent(tree)
+    tree = xml_tree.ElementTree(build_dump(memory, start, end))
+    xml_tree.indent(tree)
     tree.write(path, encoding='utf-8')

@@ -2,9 +2,6 @@
 
 from opcodes import COMMAND_SIZE, OPCODE_BITS
 
-# Ширина поля A в битах и размер команды в байтах
-OPCODE_BITS = 3
-COMMAND_SIZE = 5
 
 def encode_instruction(instruction):
     """Кодирует команду: слово = A | (B << 3), 5 байт little-endian."""

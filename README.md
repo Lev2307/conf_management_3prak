@@ -76,3 +76,7 @@
 
 Дисциплина стека: `store` снимает сначала значение, затем адрес,
 поэтому в программе сначала кладётся адрес, потом значение.
+
+python src/main.py assemble programs/spec_tests.csv spec_tests.bin --test
+python src/main.py assemble programs/copy_array.csv copy.bin
+python src/main.py run copy.bin dump.xml 2000 2016
